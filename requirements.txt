@@ -1,15 +1,6 @@
-# Core Data Science & Visualization
-numpy
-pandas
-matplotlib
-seaborn
-
-# Machine Learning & Imbalanced Data
-scikit-learn
-imbalanced-learn
-xgboost
-joblib
-
-# Web Application (Deployment)
-streamlit
-
+joblib==1.6.0
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.0
+streamlit==1.68.0
+xgboost==3.4.1
