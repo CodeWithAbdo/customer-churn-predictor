@@ -1,0 +1,15 @@
+# Core Data Science & Visualization
+numpy
+pandas
+matplotlib
+seaborn
+
+# Machine Learning & Imbalanced Data
+scikit-learn
+imbalanced-learn
+xgboost
+joblib
+
+# Web Application (Deployment)
+streamlit
+
