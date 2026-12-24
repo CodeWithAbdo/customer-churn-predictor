@@ -120,6 +120,14 @@ The imbalance weight in XGBoost (`scale_pos_weight`) inflates the predicted prob
 - `MultipleLines` and the six add-on services are set automatically to "No phone service" / "No internet service" when the customer has no phone or internet, matching the training data.
 - `TotalCharges` is **estimated** as `tenure × MonthlyCharges`.
 
+## How to read the result
+
+The app shows the **chance that a customer leaves**. A result of 33% means that out of 100 customers with the same profile, about 33 leave and about 67 stay.
+
+A retention offer is recommended whenever this chance is **21.9% or more**. That is below 50% on purpose: losing a customer costs more than an offer, so we accept giving offers to customers who would probably have stayed.
+
+**The trade-off:** to catch about 85% of the customers who leave, the model flags about 45% of all customers, and roughly half of the flagged customers would have stayed anyway. These are the extra false alarms. In return, about 15 of every 100 customers who leave (17 on the test set) are not flagged, and about 7% of the customers who are not flagged still leave.
+
 ## Limitations
 
 - The test set has 1,405 customers (about 370 who leave), so the test recall carries roughly ±4 points of uncertainty.

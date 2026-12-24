@@ -1,4 +1,3 @@
-
 import streamlit as st
 from model.predict import predict
 
@@ -226,6 +225,42 @@ st.markdown("""
         color: #7B879B;
     }
 
+    /* Result explanation */
+    .result-text {
+        color: #34415B;
+        font-size: 15px;
+        margin: 18px 0 6px;
+    }
+
+    .result-note {
+        color: #5A667B;
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .info-box {
+        background: #F7F9FE;
+        border: 1px solid #E8EDF7;
+        border-radius: 14px;
+        padding: 16px 20px;
+        margin-top: 18px;
+    }
+
+    .info-box-title {
+        color: var(--dark);
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .info-box p {
+        color: #5A667B;
+        font-size: 13px;
+        line-height: 1.65;
+        margin: 0;
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
         .block-container {
@@ -441,6 +476,7 @@ if predict_clicked:
     else:
         prob = result["probability"]
         thresh = result["threshold"]
+        leave_n = round(prob * 100)
 
         st.write("")
 
@@ -465,7 +501,7 @@ if predict_clicked:
 
             with res_col1:
                 st.metric(
-                    "Probability of leaving",
+                    "Chance that this customer leaves",
                     f"{prob:.1%}"
                 )
 
@@ -478,7 +514,39 @@ if predict_clicked:
 
                 st.progress(min(max(prob, 0.0), 1.0))
 
-            st.caption(
-                f"Average churn rate in the data is about 26%. A customer is flagged when the "
-                f"probability is at least **{thresh:.1%}** (chosen to catch about 85% of churners)."
+            # what the number means, in plain words
+            st.markdown(
+                '<div class="result-text">Out of 100 customers like this one, about '
+                f'<strong>{leave_n} leave</strong> and about '
+                f'<strong>{100 - leave_n} stay</strong>.</div>',
+                unsafe_allow_html=True,
+            )
+
+            # why the recommendation was made
+            if result["flag"]:
+                note = (
+                    f"We recommend an offer whenever the chance of leaving is {thresh:.1%} or more, "
+                    "because losing a customer costs more than an offer. "
+                    "This means some customers who would have stayed also receive one."
+                )
+            else:
+                note = (
+                    f"The chance of leaving is below {thresh:.1%}. "
+                    "A few customers in this group may still leave: the model catches about 85% "
+                    "of the customers who leave, not all of them."
+                )
+
+            st.markdown(f'<p class="result-note">{note}</p>', unsafe_allow_html=True)
+
+            # the trade-off behind the threshold
+            st.markdown(
+                '<div class="info-box">'
+                '<div class="info-box-title">How to read this result</div>'
+                '<p>To catch about 85% of the customers who leave, the model recommends an offer '
+                'to about 45% of all customers, and roughly half of them would have stayed anyway. '
+                'We accept these extra offers because about 15 of every 100 customers who leave '
+                'would be missed otherwise, and losing a customer costs more than an offer. '
+                'The average churn rate in the data is about 26%.</p>'
+                '</div>',
+                unsafe_allow_html=True,
             )
