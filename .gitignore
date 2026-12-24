@@ -1,3 +1,20 @@
+# Python
 __pycache__/
 *.py[cod]
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+churn_env/
+
+# Local test scripts
+check_*.py
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -10,7 +10,7 @@ Predicts the probability that a telecom customer will leave, and recommends whic
 
 - 7,043 customers, 21 columns. The target is `Churn` (Yes/No).
 - The classes are imbalanced: 73.46% stay, 26.54% leave.
-- The CSV is not stored in this repo. Download it from the link above and put it in `data/`.
+- The CSV is included in this repo, or Download it from the link above and put it in `data/`.
 
 ## Project structure
 
@@ -42,7 +42,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-To reproduce the experiments, download the dataset into `Data/` and open `notebooks/churn_prediction.ipynb`.
+To reproduce the experiments, download the dataset into `Data/` and open `Notebooks/customer_churn_prediction.ipynb`.
 
 ## Method
 
@@ -89,9 +89,9 @@ The threshold is computed on out-of-fold predictions of the train set, never on 
 | Target recall | Churners caught | False alarms | Extra false alarms per extra churner caught |
 |---|---|---|---|
 | 0.75 | 198 | 160 | – |
-| 0.80 | 211 | 192 | 2.5 |
-| 0.85 | 224 | 229 | 2.8 |
-| 0.90 | 238 | 292 | 4.5 |
+| 0.80 | 212 | 193 | 2.4 |
+| 0.85 | 225 | 224 | 2.4 |
+| 0.90 | 238 | 295 | 5.5 |
 
 **Decision rule:** the higher a customer's value relative to the cost of a retention offer, the more recall is worth paying for. Raising the target is worth it as long as the extra false alarms per extra caught customer stay below the value of a saved customer, measured in offers. **0.85 is the last point before the cost jumps** (4.5 false alarms per extra customer at 0.90, and 53% of all customers would be flagged).
 
