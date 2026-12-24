@@ -10,7 +10,7 @@ Predicts the probability that a telecom customer will leave, and recommends whic
 
 - 7,043 customers, 21 columns. The target is `Churn` (Yes/No).
 - The classes are imbalanced: 73.46% stay, 26.54% leave.
-- The CSV is not stored in this repo. Download it from the link above and put it in `Data/`.
+- The CSV is not stored in this repo. Download it from the link above and put it in `data/`.
 
 ## Project structure
 
@@ -24,7 +24,7 @@ Predicts the probability that a telecom customer will leave, and recommends whic
 │   └── churn_model.joblib      # calibrated XGBoost pipeline + threshold + feature names
 ├── notebooks/
 │   └── churn_prediction.ipynb  # EDA, cleaning, model comparison, tuning, calibration, export
-├── Data/                       # put the Kaggle CSV here (not committed)
+├── data/                       # put the Kaggle CSV here (not committed)
 ├── requirements.txt
 └── README.md
 ```
@@ -76,14 +76,13 @@ The threshold is computed on out-of-fold predictions of the train set, never on 
 
 **Threshold table (train, out-of-fold, after calibration):**
 
-<!-- TODO: paste the table printed by notebook section 8.3 and keep the 4 rows -->
 
 | Target recall | Threshold | Recall | Precision | Flagged % |
 |---|---|---|---|---|
-| 0.75 | … | … | … | … |
-| 0.80 | … | … | … | … |
-| **0.85** | **0.219** | … | … | … |
-| 0.90 | … | … | … | … |
+| 0.75 | 0.328 | 0.750 | 0.554 | 0.358 |
+| 0.80 | 0.270 | 0.800 | 0.523 | 0.405 |
+| **0.85** | **0.219** | 0.851 | 0.501 | 0.449 |
+| 0.90 | 0.133 | 0.900 | 0.447 | 0.533 |
 
 **Cost of each extra caught customer** (per 1,000 customers, about 264 of whom leave; approximate, derived from the out-of-fold results):
 
