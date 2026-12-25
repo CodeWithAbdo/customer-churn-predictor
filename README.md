@@ -4,6 +4,16 @@ Predicts the probability that a telecom customer will leave, and recommends whic
 
 **Live demo:** https://abdo-churn-predictor.streamlit.app
 
+## Screenshots
+
+**High-risk customer:** Fiber optic, month-to-month contract, tenure 2 months, electronic check, no add-ons, monthly charges 80.
+
+![High-risk customer: 72% chance of leaving](images/app-high-risk.png)
+
+**Low-risk customer:** DSL, two-year contract, tenure 60 months, credit card, all add-ons, monthly charges 80.
+
+![Low-risk customer: 3% chance of leaving](images/app-low-risk.png)
+
 ## Dataset
 
 [Telco Customer Churn (IBM) on Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
