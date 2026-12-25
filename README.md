@@ -2,7 +2,7 @@
 
 Predicts the probability that a telecom customer will leave, and recommends which customers should receive a retention offer. The model is a calibrated XGBoost pipeline, served through a Streamlit app.
 
-**Live demo:** <!-- TODO: paste the Streamlit Cloud link after deployment -->
+**Live demo:** https://abdo-churn-predictor.streamlit.app
 
 ## Dataset
 
@@ -10,7 +10,7 @@ Predicts the probability that a telecom customer will leave, and recommends whic
 
 - 7,043 customers, 21 columns. The target is `Churn` (Yes/No).
 - The classes are imbalanced: 73.46% stay, 26.54% leave.
-- The CSV is included in this repo, or Download it from the link above and put it in `data/`.
+- The CSV is included in Data/ (source: Kaggle link above).
 
 ## Project structure
 
@@ -22,9 +22,9 @@ Predicts the probability that a telecom customer will leave, and recommends whic
 │   ├── preprocess.py           # clean_features(): the cleaning steps shared with the notebook
 │   ├── predict.py              # loads the model and returns probability + decision
 │   └── churn_model.joblib      # calibrated XGBoost pipeline + threshold + feature names
-├── notebooks/
+├── Notebooks/
 │   └── churn_prediction.ipynb  # EDA, cleaning, model comparison, tuning, calibration, export
-├── data/                       # put the Kaggle CSV here (not committed)
+├── Data/                       # put the Kaggle CSV here (not committed)
 ├── requirements.txt
 └── README.md
 ```
@@ -32,8 +32,8 @@ Predicts the probability that a telecom customer will leave, and recommends whic
 ## How to run
 
 ```bash
-git clone <your-repo-url>
-cd <repo-folder>
+git clone https://github.com/CodeWithAbdo/customer-churn-predictor.git
+cd customer-churn-predictor
 
 python -m venv .venv
 .venv\Scripts\activate          # Windows (on macOS/Linux: source .venv/bin/activate)
