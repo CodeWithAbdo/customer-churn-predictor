@@ -145,6 +145,8 @@ A retention offer is recommended whenever this chance is **21.9% or more**. That
 - `TotalCharges` in the app is an estimate; the real value depends on past price changes.
 - One telecom dataset, a single snapshot in time: no seasonality or changes in behavior over time.
 
+- Re-running the notebook can give slightly different probabilities (about 1-2 percentage points on average in our check), so the exact numbers may differ a little. The model used by the app is the one stored in `model/churn_model.joblib`.
+
 ## Contributions
 
 Solo project. All the work (analysis, modeling, app, documentation) was done by the author.

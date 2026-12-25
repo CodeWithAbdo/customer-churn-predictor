@@ -22,11 +22,11 @@ def predict(customer: dict) -> dict:
         raise ValueError(f"Missing fields: {sorted(missing)}")
 
     df = clean_features(pd.DataFrame([customer]))
-    df = df[art["features"]]                                  # same columns, same order as training
+    df = df[art["features"]]                                  
 
     probability = float(art["model"].predict_proba(df)[0, 1])
     return {
         "probability": probability,
-        "flag": probability >= art["threshold"],              # True -> recommended for a retention offer
+        "flag": probability >= art["threshold"],             
         "threshold": art["threshold"],
     }
